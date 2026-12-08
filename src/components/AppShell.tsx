@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
-import { Bell, Biohazard, Radio, Siren, X } from "lucide-react";
+import { Bell, Biohazard, Radio, Siren, Users, X } from "lucide-react";
 import { useLive } from "./providers/LiveProvider";
 import { MiniReproductor } from "./MiniReproductor";
 
@@ -11,6 +11,7 @@ const NAV = [
   { href: "/", label: "En vivo", icon: Siren },
   { href: "/radio", label: "Radio", icon: Radio },
   { href: "/matpel", label: "MatPel", icon: Biohazard },
+  { href: "/turno", label: "Turno", icon: Users },
   { href: "/alertas", label: "Alertas", icon: Bell },
 ];
 
@@ -87,7 +88,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         className="fixed inset-x-0 bottom-0 z-[1100] border-t border-line bg-bg pb-[var(--safe-bottom)] md:hidden"
         aria-label="Principal"
       >
-        <div className="grid h-[var(--nav-h)] grid-cols-4">
+        <div className="grid h-[var(--nav-h)] grid-cols-5">
           {NAV.map(({ href, label, icon: Icon }) => {
             const on = activo(path, href);
             return (
@@ -96,7 +97,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 href={href}
                 className={`flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${on ? "text-text" : "text-dim"}`}
               >
-                <span className={`pulsar grid h-7 w-14 place-items-center rounded-full ${on ? "bg-accent/20" : ""}`}>
+                <span className={`pulsar grid h-7 w-12 place-items-center rounded-full ${on ? "bg-accent/20" : ""}`}>
                   <Icon className={`size-[21px] ${on ? "text-accent-strong" : ""}`} strokeWidth={on ? 2.25 : 1.75} />
                 </span>
                 {label}
